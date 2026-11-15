@@ -89,3 +89,13 @@ Inspector 的 **Curve Type** 支持：
 菜单 Tools > Global Deformation > Open Demo Scene，然后点击 Play。支持 OBJ 导入、锥化、扭曲、弯曲和 n×n×n 控制点 FFD（n=2–6），可实时拖点或输入坐标。
 
 完整教程见 Assets/Scripts/GlobalDeformation/使用说明.md。默认使用 StreamingAssets 内的细分示例模型，原有 OBJ 浏览器和曲线演示界面也增加了变形入口。
+
+## BVH 动作捕捉演示
+
+1. 打开 `Assets/Scenes/SampleScene.unity`，点击 **Play**，在 **Game** 窗口的 OBJ 浏览器中点击 **BVH**。内置步态示例会自动播放。
+2. 点击 **Browse...** 选择课件 data 目录里的 `.bvh`，例如 `008b.bvh`。也可以粘贴文件路径后点击 **Load path**。**Sample** 可切回内置示例。
+3. 点击 **Pause** 暂停，再用帧滑条或 **< Frame**、**Frame >** 查看单帧。**Rewind** 回到首帧。右键拖动旋转视角，滚轮缩放。
+4. 用 **Skeleton scale** 调整骨长和移动距离，用 **Horizontal motion** 单独调整根节点的水平位移。设为 `0x` 可原地观察动作。**Playback speed** 调整播放时间，**Follow root** 控制相机跟随。
+5. **Align ground** 用首帧最低关节对齐地面，并保留之后的抬脚和跳跃。点击 **Back to OBJ Viewer** 返回。
+
+解析器读取 `ROOT`、`JOINT`、`OFFSET`、`CHANNELS`、`End Site`、`Frames` 和 `Frame Time`。每帧按文件声明顺序应用通道，再通过父子关节的局部变换计算预览骨架。该演示播放 BVH 骨架，暂未实现向 OBJ 网格或 Humanoid 角色重定向。

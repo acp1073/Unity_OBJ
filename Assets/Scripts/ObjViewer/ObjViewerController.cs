@@ -277,6 +277,14 @@ public sealed class ObjViewerController : MonoBehaviour
                 UnityEngine.SceneManagement.SceneManager.LoadScene(GlobalDeformationController.SceneName);
             });
 
+        CreateButton("Bvh", canvasObject.transform, "BVH", new Vector2(208f, -200f), new Vector2(92f, 36f),
+            () =>
+            {
+                var demo = new GameObject("BVH Motion Demo").AddComponent<BvhDemoController>();
+                demo.Initialize(gameObject);
+                gameObject.SetActive(false);
+            });
+
         pathInput = CreateInputField(panel.transform, "路径（可填绝对路径或 Assets/...）", new Vector2(18f, -80f), new Vector2(394f, 34f));
         CreateButton("Choose", panel.transform, "选择文件", new Vector2(18f, -122f), new Vector2(94f, 32f), ChooseFile);
         CreateButton("Load", panel.transform, "加载", new Vector2(120f, -122f), new Vector2(74f, 32f), LoadModel);
