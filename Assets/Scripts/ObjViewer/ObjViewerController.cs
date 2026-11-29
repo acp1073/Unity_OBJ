@@ -285,6 +285,14 @@ public sealed class ObjViewerController : MonoBehaviour
                 gameObject.SetActive(false);
             });
 
+        CreateButton("PhysicsAnimation", canvasObject.transform, "绳索 / 粒子", new Vector2(310f, -200f), new Vector2(138f, 36f),
+            () =>
+            {
+                var demo = new GameObject("Physics Animation Demo").AddComponent<PhysicsAnimation.PhysicsAnimationDemoController>();
+                demo.Initialize(gameObject, PhysicsAnimation.PhysicsDemoMode.Rope);
+                gameObject.SetActive(false);
+            });
+
         pathInput = CreateInputField(panel.transform, "路径（可填绝对路径或 Assets/...）", new Vector2(18f, -80f), new Vector2(394f, 34f));
         CreateButton("Choose", panel.transform, "选择文件", new Vector2(18f, -122f), new Vector2(94f, 32f), ChooseFile);
         CreateButton("Load", panel.transform, "加载", new Vector2(120f, -122f), new Vector2(74f, 32f), LoadModel);

@@ -7,7 +7,8 @@ public static class ObjViewerBootstrap
     private static void CreateViewer()
     {
         if (SceneManager.GetActiveScene().name == "ParametricCurveScene" ||
-            SceneManager.GetActiveScene().name == GlobalDeformationController.SceneName)
+            SceneManager.GetActiveScene().name == GlobalDeformationController.SceneName ||
+            SceneManager.GetActiveScene().name == PhysicsAnimation.PhysicsAnimationDemoController.SceneName)
         {
             return;
         }

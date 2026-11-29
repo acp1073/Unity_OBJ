@@ -1,6 +1,6 @@
 # 202411581154 — Unity 计算机动画算法技术作业
 
-Unity 2022.3 项目，包含 OBJ 模型浏览器和参数曲线建模工具。
+Unity 2022.3 项目，包含 OBJ 模型浏览器、参数曲线建模、四元数旋转变换、全局变形与 FFD、BVH 动作捕捉演示，以及基于物理的绳索模拟与粒子系统。
 
 ## 作业1：OBJ 模型浏览器
 
@@ -99,3 +99,22 @@ Inspector 的 **Curve Type** 支持：
 5. **Align ground** 用首帧最低关节对齐地面，并保留之后的抬脚和跳跃。点击 **Back to OBJ Viewer** 返回。
 
 解析器读取 `ROOT`、`JOINT`、`OFFSET`、`CHANNELS`、`End Site`、`Frames` 和 `Frame Time`。每帧按文件声明顺序应用通道，再通过父子关节的局部变换计算预览骨架。该演示播放 BVH 骨架，暂未实现向 OBJ 网格或 Humanoid 角色重定向。
+
+## 基于物理的动画（绳索模拟与粒子系统）
+
+参考课件《基于物理的动画》中的质量-弹簧绳索（`Physics1.h` / `Physics2.h`）与粒子系统（`particleSystem`）实现，提供两种入口方式：
+
+1. 打开 `Assets/Scenes/SampleScene.unity` 点击 **Play**，在 OBJ 浏览器界面点击 **绳索 / 粒子** 进入；点击面板中的 **返回 OBJ 浏览器** 可返回。
+2. 或在菜单栏选择 **Tools > Physics Animation > Open Demo Scene** 打开 `Assets/Scenes/PhysicsAnimationScene.unity` 后点击 **Play**。界面顶部按钮或 `Tab` 键可在 **柔体模拟 (绳索)** 与 **粒子系统** 之间切换。
+
+### 柔体模拟（绳索）
+- 核心算法位于 `Assets/Scripts/PhysicsAnimation/RopePhysicsCore.cs`（`PhysicsMass`、`PhysicsSimulation`、`PhysicsSpring`、`RopeSimulation`）：80 个质点、79 根阻尼弹簧、半隐式欧拉积分、最大子步 `0.002s`、重力、空气阻尼及平面地面反弹/滑动摩擦/竖直吸收碰撞，并在蓝黑渐变地面上投影绳索影子。
+- **交互控制**：`↑/↓/←/→`（或 `W/S/A/D`）前后左右移动绳索固定点，`Home/End`（或 `E/Q`）上下移动固定点；右键拖拽旋转视角，滚轮缩放；面板支持实时调节弹簧弹性系数、阻尼、空气阻力、地面高度与重力，并可重置或甩动末端。
+
+### 粒子系统
+- 核心算法位于 `Assets/Scripts/PhysicsAnimation/CustomParticleCore.cs`（`ParticleData`、`CustomParticleSimulation`）：1000 个独立生命周期粒子、12 色彩虹色表、原点重生机制、重力加速度 `yg = -0.8`，使用加法混合着色器（`Physics Animation/ParticleAdditive`）与转换自课件 `Particle.bmp` 的发光纹理 `Assets/Resources/PhysicsAnimation/Particle.png` 动态网格单批次渲染。
+- **PPT 键盘交互**：
+  - `↑/↓/←/→`：控制粒子发射方向（`xspeed` / `yspeed`）；
+  - `Space`：切换彩虹颜色（也可开启面板中的自动彩虹切色）；
+  - `1 / 2` 键：放大 / 缩小（调整 `zoom`）；
+  - `3 / 4` 键：加快 / 减慢粒子速度（调整 `slowdown`）。
